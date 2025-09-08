@@ -1,0 +1,37 @@
+{
+  "title": "Consul ile Service Discovery (Mid-Level)",
+  "description": "Consul dev server + Registrator ile servisleri otomatik kaydet; DNS/HTTP API üzerinden keşfet; health check'i simüle et.",
+  "details": {
+    "intro": {
+      "text": "intro.md"
+    },
+    "steps": [
+      {
+        "title": "Consul ve servisleri başlat",
+        "text": "step1.md"
+      },
+      {
+        "title": "HTTP API ile servisleri listele",
+        "text": "step2.md"
+      },
+      {
+        "title": "DNS ile keşif (SRV/A kayıtları)",
+        "text": "step3.md"
+      },
+      {
+        "title": "Health check degradasyonu simüle et",
+        "text": "step4.md"
+      },
+      {
+        "title": "KV store kullan",
+        "text": "step5.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}

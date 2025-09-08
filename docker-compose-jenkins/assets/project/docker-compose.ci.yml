@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  redis:
+    image: redis:7-alpine
+  api:
+    image: ${REGISTRY}/kc-demo-api:${VERSION}
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+  web:
+    image: ${REGISTRY}/kc-demo-web:${VERSION}
+    depends_on:
+      - api
+    ports:
+      - "8081:80"

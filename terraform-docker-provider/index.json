@@ -1,0 +1,33 @@
+{
+  "title": "Terraform ile Docker Provider (Mid-Level)",
+  "description": "Terraform kullanarak Docker üzerinde ağ ve çoklu Nginx container'ı provision et; scale/deploy/destroy akışlarını uygula.",
+  "details": {
+    "intro": {
+      "text": "intro.md"
+    },
+    "steps": [
+      {
+        "title": "Terraform kurulumu ve init",
+        "text": "step1.md"
+      },
+      {
+        "title": "Plan ve Apply",
+        "text": "step2.md"
+      },
+      {
+        "title": "Scale (count) ile güncelle",
+        "text": "step3.md"
+      },
+      {
+        "title": "Destroy ve temizlik",
+        "text": "step4.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}

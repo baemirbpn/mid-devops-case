@@ -1,0 +1,37 @@
+{
+  "title": "Docker Compose + Jenkins Pipeline (Mid-Level)",
+  "description": "Compose ile küçük bir mikroservis uygulamasını build/test/deploy et; Jenkins Declarative Pipeline ile local registry'ye push edip versiyonlu deploy yap.",
+  "details": {
+    "intro": {
+      "text": "intro.md"
+    },
+    "steps": [
+      {
+        "title": "Ortamı doğrula",
+        "text": "step1.md"
+      },
+      {
+        "title": "Compose ile lokal çalıştır",
+        "text": "step2.md"
+      },
+      {
+        "title": "Jenkins'i aç ve pipeline'ı incele",
+        "text": "step3.md"
+      },
+      {
+        "title": "Pipeline'ı çalıştır",
+        "text": "step4.md"
+      },
+      {
+        "title": "Sonuçları doğrula",
+        "text": "step5.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}

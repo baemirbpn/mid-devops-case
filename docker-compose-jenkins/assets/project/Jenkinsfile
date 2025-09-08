@@ -1,0 +1,71 @@
+\
+pipeline {
+  agent any
+  options { skipDefaultCheckout(true) }
+  environment {
+    REGISTRY = "localhost:5000"
+    VERSION  = "build-${env.BUILD_NUMBER}"
+  }
+  stages {
+    stage('Checkout') {
+      steps {
+        sh 'ls -la /workspace'
+      }
+    }
+    stage('Build') {
+      steps {
+        sh 'docker compose -f /workspace/docker-compose.yml build'
+      }
+    }
+    stage('Unit Test (local)') {
+      steps {
+        sh '''
+          docker compose -f /workspace/docker-compose.yml up -d
+          # wait for app
+          for i in {1..40}; do curl -fsS http://localhost:8081/health && break || sleep 1; done
+          curl -fsS http://localhost:8081/ | grep -i "Hello"
+        '''
+      }
+      post {
+        always {
+          sh 'docker compose -f /workspace/docker-compose.yml down'
+        }
+      }
+    }
+    stage('Tag & Push to local registry') {
+      steps {
+        sh '''
+          docker tag kc-demo-api:latest ${REGISTRY}/kc-demo-api:${VERSION}
+          docker tag kc-demo-web:latest ${REGISTRY}/kc-demo-web:${VERSION}
+          docker tag kc-demo-api:latest ${REGISTRY}/kc-demo-api:latest
+          docker tag kc-demo-web:latest ${REGISTRY}/kc-demo-web:latest
+          docker push ${REGISTRY}/kc-demo-api:${VERSION}
+          docker push ${REGISTRY}/kc-demo-web:${VERSION}
+          docker push ${REGISTRY}/kc-demo-api:latest
+          docker push ${REGISTRY}/kc-demo-web:latest
+        '''
+      }
+    }
+    stage('Deploy (Compose with pinned tags)') {
+      steps {
+        sh '''
+          REGISTRY=${REGISTRY} VERSION=${VERSION} docker compose -f /workspace/docker-compose.ci.yml up -d
+        '''
+      }
+    }
+    stage('Verify (deployed)') {
+      steps {
+        sh '''
+          for i in {1..40}; do curl -fsS http://localhost:8081/health && break || sleep 1; done
+          curl -fsS http://localhost:8081/ | grep -i "Hello"
+        '''
+      }
+    }
+  }
+  post {
+    always {
+      sh 'docker images | head -n 20'
+      archiveArtifacts artifacts: '**/*.log', allowEmptyArchive: true
+    }
+  }
+}
